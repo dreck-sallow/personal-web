@@ -34,7 +34,7 @@
 
 <div class="flex flex-col">
   <header class="max-w-2xl">
-    <p class="font-mono text-sm font-bold text-primary">03.</p>
+    <!-- <p class="font-mono text-sm font-bold text-primary">03.</p> -->
     <h1 class="mt-3 font-newsreader text-6xl leading-none font-semibold md:text-8xl">
       My Projects
     </h1>

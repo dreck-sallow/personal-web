@@ -39,20 +39,20 @@
 <div class="flex flex-col pb-12">
   <section class="grid flex-1 items-center gap-10 border-b border-txt/15 pb-14 md:grid-cols-[1fr_360px] md:pb-18">
     <div>
-      <p class="font-mono text-sm font-bold text-primary">01.</p>
+      <!-- <p class="font-mono text-sm font-bold text-primary">01.</p> -->
       <h1 class="mt-3 font-newsreader text-6xl leading-none font-semibold md:text-8xl">
         Dikson Aranda
       </h1>
       <div class="mt-5 h-0.5 w-12 bg-primary"></div>
 
       <p class="mt-6 max-w-xl font-mono text-xl leading-relaxed text-txt md:text-2xl">
-        I like building practical software, exploring how things work, and solving
-        <span class="text-primary">interesting problems.</span>
+        I’m a <span class="text-primary">frontend developer</span> with 3 years
+        of experience building for the web and solving interesting problems.
       </p>
 
       <p class="mt-6 font-mono text-sm leading-7 text-txt-soft/65">
-        Readable code. Different angles.<br />
-        Useful abstractions. Tools that feel good to use.
+        I enjoy creating thoughtful interfaces and exploring how things work
+        under the hood.
       </p>
     </div>
 
@@ -109,27 +109,27 @@
         code should tell a story and feel elegant when you read it.
       </p>
 
-      <div class="mt-9 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div class="mt-9 grid grid-cols-3 gap-6">
         <div>
           <Box class="mb-4 size-8 stroke-primary" />
           <p class="font-mono text-sm font-bold">Build</p>
-          <p class="font-mono text-sm font-bold">Useful tools</p>
+          <p class="font-mono text-sm font-bold">Interesting things</p>
         </div>
         <div>
           <TerminalSquare class="mb-4 size-8 stroke-primary" />
           <p class="font-mono text-sm font-bold">Explore</p>
-          <p class="font-mono text-sm font-bold">Systems</p>
+          <p class="font-mono text-sm font-bold">Tools</p>
         </div>
         <div>
           <Leaf class="mb-4 size-8 stroke-primary" />
           <p class="font-mono text-sm font-bold">Simplify</p>
           <p class="font-mono text-sm font-bold">Complexity</p>
         </div>
-        <div>
+        <!-- <div>
           <UsersRound class="mb-4 size-8 stroke-primary" />
           <p class="font-mono text-sm font-bold">Share</p>
           <p class="font-mono text-sm font-bold">What I learn</p>
-        </div>
+        </div> -->
       </div>
     </article>
   </section>

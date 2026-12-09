@@ -25,7 +25,7 @@
 >
   <aside class="border-b border-txt/15 pb-10 lg:border-b-0 lg:pb-0">
     <div class="lg:sticky lg:top-[3.25rem]">
-      <p class="font-mono text-sm font-bold text-primary">02.</p>
+      <!-- <p class="font-mono text-sm font-bold text-primary">02.</p> -->
       <h1
         class="mt-3 font-newsreader text-6xl leading-none font-semibold md:text-8xl lg:text-[5.5rem]"
       >
