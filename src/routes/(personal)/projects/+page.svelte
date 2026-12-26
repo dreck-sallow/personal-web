@@ -25,7 +25,7 @@
   const otherProjects = entries.slice(1);
 
   const previewClass =
-    "relative min-h-44 overflow-hidden rounded-md border border-txt/12 bg-[#050807] shadow-[0_20px_45px_rgb(0_0_0/0.25)]";
+    "relative overflow-hidden rounded-md border border-txt/12 bg-[#050807] shadow-[0_20px_45px_rgb(0_0_0/0.25)]";
 </script>
 
 <svelte:head>
@@ -49,8 +49,8 @@
       Featured project
     </p>
 
-    <article class="mt-5 grid gap-8 md:grid-cols-[minmax(0,1.05fr)_1fr] md:items-center md:gap-12">
-      <div class={previewClass}>
+    <article class="mt-5 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_1fr] md:items-center md:gap-12">
+      <div class={`${previewClass} min-h-[22.8rem]`}>
         {#if featuredProject.media?.type === "video"}
           <!-- svelte-ignore a11y_media_has_caption -->
           <video
@@ -123,8 +123,8 @@
 
     <div class="mt-4 divide-y divide-txt/15">
       {#each otherProjects as project}
-        <article class="grid gap-5 py-5 md:grid-cols-[300px_minmax(0,1fr)_minmax(220px,0.72fr)] md:items-center md:gap-x-10 md:gap-y-7">
-          <div class={previewClass}>
+        <article class="grid gap-5 py-5 md:grid-cols-[440px_minmax(0,1fr)_minmax(220px,0.72fr)] md:items-center md:gap-x-10 md:gap-y-7">
+          <div class={`${previewClass} min-h-[15rem]`}>
             {#if project.media?.type === "video"}
               <!-- svelte-ignore a11y_media_has_caption -->
               <video
