@@ -5,7 +5,12 @@
     Earth,
   } from "@lucide/svelte";
   import Badge from "$lib/components/badge/badge.svelte";
-  import { personal } from "$lib/../data/personal";
+  import { personal } from "$lib/i18n/personal";
+  import { getLocale, translations } from "$lib/i18n";
+  import { page } from "$app/state";
+
+  const locale = $derived(getLocale(page.params.lang));
+  const t = $derived(translations[locale].projects);
 
   type Project = {
     name: string;
@@ -16,37 +21,38 @@
     media: { type: "image" | "video"; src: string } | null;
   };
 
-  const entries: Project[] = personal.projects.map((project) => ({
+  const entries = $derived(personal.projects.map((project): Project => ({
     ...project,
-    description: project.description,
-  }));
+    description: project.description[locale],
+  })));
 
-  const [featuredProject] = entries;
-  const otherProjects = entries.slice(1);
+  const featuredProject = $derived(entries[0]);
+  const otherProjects = $derived(entries.slice(1));
 
   const previewClass =
     "relative overflow-hidden rounded-md border border-txt/12 bg-[#050807] shadow-[0_20px_45px_rgb(0_0_0/0.25)]";
 </script>
 
 <svelte:head>
-  <title>My Projects | Dreck</title>
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
 </svelte:head>
 
 <div class="flex flex-col">
   <header class="max-w-2xl">
     <!-- <p class="font-mono text-sm font-bold text-primary">03.</p> -->
     <h1 class="mt-3 font-newsreader text-6xl leading-none font-semibold md:text-8xl">
-      My Projects
+      {t.heading}
     </h1>
     <div class="mt-5 h-0.5 w-12 bg-primary"></div>
     <p class="mt-6 max-w-md font-mono text-sm leading-7 text-txt/90 md:text-base">
-      I like to experiment, learn, and build useful things. These are some projects I have created with dedication and curiosity.
+      {t.description}
     </p>
   </header>
 
   <section class="mt-10 border-b border-txt/15 pb-8 md:mt-12">
     <p class="font-mono text-xs font-bold uppercase tracking-wider text-primary">
-      Featured project
+      {t.featured}
     </p>
 
     <article class="mt-5 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_1fr] md:items-center md:gap-12">
@@ -59,12 +65,12 @@
             controls
             playsinline
             preload="metadata"
-            aria-label={`${featuredProject.name} project preview`}
+            aria-label={`${featuredProject.name} ${t.preview}`}
           ></video>
         {:else if featuredProject.media}
           <img
             src={featuredProject.media.src}
-            alt={`${featuredProject.name} project preview`}
+            alt={`${featuredProject.name} ${t.preview}`}
             class="absolute inset-0 h-full w-full object-cover"
           />
         {/if}
@@ -107,7 +113,7 @@
               class="inline-flex items-center gap-2 font-mono text-sm font-bold text-txt-soft/85 transition-colors hover:text-primary"
             >
               <Earth class="size-5 stroke-primary" />
-              Website
+              {t.website}
               <ExternalLink class="size-4" />
             </a>
           {/if}
@@ -118,7 +124,7 @@
 
   <section class="py-7">
     <p class="font-mono text-xs font-bold uppercase tracking-wider text-primary">
-      Other projects
+      {t.other}
     </p>
 
     <div class="mt-4 divide-y divide-txt/15">
@@ -133,12 +139,12 @@
                 controls
                 playsinline
                 preload="metadata"
-                aria-label={`${project.name} project preview`}
+                aria-label={`${project.name} ${t.preview}`}
               ></video>
             {:else if project.media}
               <img
                 src={project.media.src}
-                alt={`${project.name} project preview`}
+                alt={`${project.name} ${t.preview}`}
                 class="absolute inset-0 h-full w-full object-cover"
               />
             {/if}
@@ -183,7 +189,7 @@
                   class="inline-flex items-center gap-2 font-mono text-sm font-bold text-txt-soft/85 transition-colors hover:text-primary"
                 >
                   <Earth class="size-5 stroke-primary" />
-                  Website
+                  {t.website}
                   <ExternalLink class="size-4" />
                 </a>
               {/if}

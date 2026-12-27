@@ -6,8 +6,12 @@
     Mail,
   } from "@lucide/svelte";
   import Badge from "$lib/components/badge/badge.svelte";
-  import { personal } from "$lib/../data/personal";
+  import { personal } from "$lib/i18n/personal";
+  import { getLocale, translations } from "$lib/i18n";
+  import { page } from "$app/state";
 
+  const locale = $derived(getLocale(page.params.lang));
+  const t = $derived(translations[locale].jobs);
   const entries = personal.experience;
 
   const splitRole = (role: string) => {
@@ -17,7 +21,8 @@
 </script>
 
 <svelte:head>
-  <title>Experience | Dreck</title>
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
 </svelte:head>
 
 <div
@@ -29,22 +34,22 @@
       <h1
         class="mt-3 font-newsreader text-6xl leading-none font-semibold md:text-8xl lg:text-[5.5rem]"
       >
-        Experience
+        {t.heading}
       </h1>
       <div class="mt-5 h-0.5 w-12 bg-primary"></div>
 
       <p
         class="mt-6 max-w-sm font-mono text-base leading-7 text-txt md:text-lg"
       >
-        A few places where I’ve had the chance to learn, contribute, and grow as a developer.
+        {t.description}
       </p>
 
       <div class="mt-12 border-l border-primary/25 pl-6">
         <div class="flex items-start gap-3 font-mono text-sm text-txt-soft/75">
           <BriefcaseBusiness class="mt-0.5 size-5 shrink-0 stroke-primary" />
           <p>
-            Curious about the details?<br />
-            <span class="text-txt">You can download my short CV or send me an email.</span>
+            {t.details}<br />
+            <span class="text-txt">{t.cvPrompt}</span>
           </p>
         </div>
 
@@ -55,7 +60,7 @@
             class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 font-mono text-sm font-bold text-background transition-opacity hover:opacity-85"
           >
             <Download class="size-4" />
-            Download CV
+            {t.download}
           </a>
 
           <a
@@ -63,7 +68,7 @@
             class="inline-flex items-center gap-2 rounded-full border border-primary/35 px-4 py-2.5 font-mono text-sm font-bold text-txt transition-colors hover:border-primary hover:text-primary"
           >
             <Mail class="size-4 stroke-primary" />
-            Email me
+            {t.email}
           </a>
         </div>
       </div>
@@ -78,7 +83,7 @@
 
     <div class="space-y-12 lg:space-y-16">
       {#each entries as job}
-        {@const role = splitRole(job.role)}
+        {@const role = splitRole(job.role[locale])}
 
         <article
           class="job-container relative grid gap-4 after:absolute after:-left-8 after:top-1.5 after:size-3 after:-translate-x-[2px] after:rounded-full after:bg-primary lg:grid-cols-[1fr_auto] lg:after:-left-12 lg:after:top-0 lg:after:size-4 lg:after:translate-x-[25%]"
@@ -102,14 +107,14 @@
             >
               <span class="inline-flex items-center gap-2">
                 <CalendarDays class="size-4" />
-                {job.date}
+                {job.date[locale]}
               </span>
             </div>
 
             <p
               class="mt-5 max-w-3xl font-mono text-sm leading-7 text-txt-soft/75 md:text-base"
             >
-              {job.description}
+              {job.description[locale]}
             </p>
 
             <div class="mt-6 flex flex-wrap gap-3">

@@ -1,11 +1,24 @@
 <script lang="ts">
+  import { page } from "$app/state";
+  import { getLocale, localizedPath } from "$lib/i18n";
   import NavPrincipal from "$lib/components/navbar/principal.svelte";
   import "../../app.css";
 
   const { children } = $props();
+  const lang = $derived(getLocale(page.params.lang));
 </script>
 
 <svelte:head>
+  <link
+    rel="alternate"
+    hreflang="en"
+    href={`${page.url.origin}${localizedPath(page.url.pathname, "en")}`}
+  />
+  <link
+    rel="alternate"
+    hreflang="es"
+    href={`${page.url.origin}${localizedPath(page.url.pathname, "es")}`}
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
   <link
@@ -19,5 +32,5 @@
     {@render children()}
   </div>
 
-  <NavPrincipal />
+  <NavPrincipal {lang} />
 </main>

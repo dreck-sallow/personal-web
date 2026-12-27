@@ -14,8 +14,12 @@
   } from "@lucide/svelte";
   import avatar from "$lib/assets/images/avatar.png";
   import Badge from "$lib/components/badge/badge.svelte";
-  import { personal } from "$lib/../data/personal";
+  import { personal } from "$lib/i18n/personal";
+  import { getLocale, translations } from "$lib/i18n";
+  import { page } from "$app/state";
 
+  const locale = $derived(getLocale(page.params.lang));
+  const t = $derived(translations[locale].home);
   const { background, tech, contacts } = personal.about;
 
   const icons: Record<string, typeof BookOpen> = {
@@ -33,7 +37,8 @@
 </script>
 
 <svelte:head>
-  <title>About me | Dreck</title>
+  <title>{t.title}</title>
+  <meta name="description" content={t.description} />
 </svelte:head>
 
 <div class="flex flex-col pb-12">
@@ -46,20 +51,18 @@
       <div class="mt-5 h-0.5 w-12 bg-primary"></div>
 
       <p class="mt-6 max-w-xl font-mono text-xl leading-relaxed text-txt md:text-2xl">
-        I’m a <span class="text-primary">frontend developer</span> with 3 years
-        of experience building for the web and solving interesting problems.
+        {t.intro.lead}<span class="text-primary">{t.intro.highlight}</span>{t.intro.tail}
       </p>
 
       <p class="mt-6 font-mono text-sm leading-7 text-txt-soft/65">
-        I enjoy creating thoughtful interfaces and exploring how things work
-        under the hood.
+        {t.short}
       </p>
     </div>
 
     <div class="flex justify-center md:justify-end">
       <img
         src={avatar}
-        alt="Dreck avatar"
+        alt={t.avatar}
         class="size-44 rounded-full border border-txt/15 bg-foreground object-cover md:size-64"
       />
     </div>
@@ -67,7 +70,7 @@
 
   <section class="grid gap-12 border-b border-txt/15 py-10 md:grid-cols-2 md:py-12">
     <article id="background" class="border-b border-txt/15 pb-10 md:border-b-0 md:pb-0">
-      <h2 class="font-mono text-xl font-bold">Background</h2>
+      <h2 class="font-mono text-xl font-bold">{t.background}</h2>
 
       <div class="mt-7 space-y-6">
         {#each [background.soyHenry, background.english, background.selfTaught] as item}
@@ -83,16 +86,16 @@
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                   >
-                    {item.title}
+                    {item.title[locale]}
                     <ExternalLink class="size-4 stroke-primary" />
                   </a>
                 {:else}
-                  {item.title}
+                  {item.title[locale]}
                 {/if}
               </h3>
-              <p class="mt-1 font-mono text-sm leading-6 text-txt-soft/65">{item.desc}</p>
+              <p class="mt-1 font-mono text-sm leading-6 text-txt-soft/65">{item.desc[locale]}</p>
               <Badge class="mt-2">
-                {item.tag}
+                {item.tag[locale]}
               </Badge>
             </div>
           </div>
@@ -101,29 +104,27 @@
     </article>
 
     <article id="i-build-and-explore">
-      <h2 class="font-mono text-xl font-bold">How I think about software</h2>
+      <h2 class="font-mono text-xl font-bold">{t.approach}</h2>
 
       <p class="mt-7 max-w-xl font-mono text-sm leading-7 text-txt-soft/70">
-        I like software that is built in thoughtful layers: small pieces, clear
-        responsibilities, and abstractions that make the next step easier. Good
-        code should tell a story and feel elegant when you read it.
+        {t.softwareDescription}
       </p>
 
       <div class="mt-9 grid grid-cols-3 gap-6">
         <div>
           <Box class="mb-4 size-8 stroke-primary" />
-          <p class="font-mono text-sm font-bold">Build</p>
-          <p class="font-mono text-sm font-bold">Interesting things</p>
+          <p class="font-mono text-sm font-bold">{t.principles.build.title}</p>
+          <p class="font-mono text-sm font-bold">{t.principles.build.detail}</p>
         </div>
         <div>
           <TerminalSquare class="mb-4 size-8 stroke-primary" />
-          <p class="font-mono text-sm font-bold">Explore</p>
-          <p class="font-mono text-sm font-bold">Tools</p>
+          <p class="font-mono text-sm font-bold">{t.principles.explore.title}</p>
+          <p class="font-mono text-sm font-bold">{t.principles.explore.detail}</p>
         </div>
         <div>
           <Leaf class="mb-4 size-8 stroke-primary" />
-          <p class="font-mono text-sm font-bold">Simplify</p>
-          <p class="font-mono text-sm font-bold">Complexity</p>
+          <p class="font-mono text-sm font-bold">{t.principles.simplify.title}</p>
+          <p class="font-mono text-sm font-bold">{t.principles.simplify.detail}</p>
         </div>
         <!-- <div>
           <UsersRound class="mb-4 size-8 stroke-primary" />
@@ -136,7 +137,7 @@
 
   <section class="grid gap-10 border-b border-txt/15 py-10 md:grid-cols-2 md:py-12">
     <article id="tech-i-enjoy" class="border-b border-txt/15 pb-10 md:border-b-0 md:pb-0">
-      <h2 class="font-mono text-xl font-bold">Tech I enjoy</h2>
+      <h2 class="font-mono text-xl font-bold">{t.tech}</h2>
 
       <div class="mt-7 flex flex-wrap gap-3">
         {#each tech as tech}
@@ -148,10 +149,10 @@
     </article>
 
     <article id="lets-connect" class="md:border-l md:border-txt/15 md:pl-12">
-      <h2 class="font-mono text-xl font-bold">Let's connect</h2>
+      <h2 class="font-mono text-xl font-bold">{t.connect}</h2>
 
       <p class="mt-7 font-mono text-sm leading-7 text-txt-soft/70">
-        Open to projects, conversations, and good technical rabbit holes.
+        {t.connectText}
       </p>
 
       <div class="mt-7 flex flex-wrap gap-x-8 gap-y-4">
@@ -164,7 +165,7 @@
             rel={item.href.startsWith("http") ? "noreferrer" : undefined}
           >
             <Icon class="size-5 stroke-primary" />
-            {item.label}
+            {item.label[locale]}
             <ExternalLink class="size-4 stroke-primary" />
           </a>
         {/each}
@@ -172,5 +173,5 @@
     </article>
   </section>
 
-  <p class="py-8 font-mono text-xs text-txt-soft/60">Keep exploring & building.</p>
+  <p class="py-8 font-mono text-xs text-txt-soft/60">{t.footer}</p>
 </div>

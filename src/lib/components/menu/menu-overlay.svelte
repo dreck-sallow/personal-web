@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import { onMount } from "svelte";
   import { scale } from "svelte/transition";
   import {
@@ -11,28 +12,28 @@
     Palette,
     Sun,
   } from "@lucide/svelte";
+  import { localizedPath, translations, type Locale } from "$lib/i18n";
 
   type Theme = "light" | "dark" | "system";
-  type Language = "en" | "es";
 
+  let { lang }: { lang: Locale } = $props();
   let open = $state(false);
   let theme = $state<Theme>("dark");
-  let language = $state<Language>("en");
   let root: HTMLDivElement;
+  const t = $derived(translations[lang].menu);
+  const themeOptions = $derived([
+    { value: "light" as const, label: t.light, icon: Sun },
+    { value: "dark" as const, label: t.dark, icon: Moon },
+    { value: "system" as const, label: t.system, icon: Monitor },
+  ]);
 
   onMount(() => {
     const savedTheme = localStorage.getItem("theme");
-    const savedLanguage = localStorage.getItem("language");
-
     if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") {
       theme = savedTheme;
     }
-    if (savedLanguage === "en" || savedLanguage === "es") {
-      language = savedLanguage;
-    }
 
     applyTheme(theme);
-    document.documentElement.lang = language;
 
     const handlePointerDown = (event: PointerEvent) => {
       if (!root?.contains(event.target as Node)) open = false;
@@ -59,18 +60,13 @@
     applyTheme(value);
   }
 
-  function selectLanguage(value: Language) {
-    language = value;
-    localStorage.setItem("language", value);
-    document.documentElement.lang = value;
-  }
 </script>
 
 <div class="relative" bind:this={root}>
   {#if open}
     <section
       id="site-menu"
-      aria-label="Site menu"
+      aria-label={t.label}
       transition:scale={{ start: 0.8, duration: 120 }}
       class="menu-panel absolute bottom-[calc(100%+1.5rem)] right-0 z-50 w-[min(21rem,calc(100vw-2rem))] origin-bottom-right translate-x-[10%] rounded-[1.8rem] border-2 border-primary bg-background/95 p-4 text-txt shadow-xl shadow-black/20 backdrop-blur-md sm:p-5"
     >
@@ -79,7 +75,7 @@
         class="flex items-center gap-4 rounded-xl px-3 py-3 font-semibold transition-colors hover:bg-foreground focus-visible:outline-2 focus-visible:outline-primary"
       >
         <Mail class="size-6" />
-        <span class="flex-1">Contact me</span>
+        <span class="flex-1">{t.contact}</span>
         <ExternalLink class="size-4 opacity-75" />
       </a>
       <a
@@ -97,26 +93,25 @@
 
       <div class="flex items-center gap-4 px-3 py-2">
         <Earth class="size-6 shrink-0" />
-        <span class="flex-1 font-semibold">Language</span>
-        <div class="flex rounded-full bg-foreground p-1" aria-label="Language">
+        <span class="flex-1 font-semibold">{t.language}</span>
+        <div class="flex rounded-full bg-foreground p-1" aria-label={t.language}>
           {#each ["en", "es"] as value}
-            <button
-              type="button"
-              aria-pressed={language === value}
-              onclick={() => selectLanguage(value as Language)}
+            <a
+              href={localizedPath(page.url.pathname, value as Locale)}
+              aria-current={lang === value ? "page" : undefined}
               class="min-w-12 cursor-pointer rounded-full px-3 py-2 text-sm font-bold uppercase transition-colors"
-              class:bg-primary={language === value}
-              class:text-background={language === value}
-            >{value}</button>
+              class:bg-primary={lang === value}
+              class:text-background={lang === value}
+            >{value}</a>
           {/each}
         </div>
       </div>
 
       <div class="flex items-center gap-4 px-3 py-2">
         <Palette class="size-6 shrink-0" />
-        <span class="flex-1 font-semibold">Theme</span>
-        <div class="flex rounded-full bg-foreground p-1" aria-label="Theme">
-          {#each [{ value: "light", label: "Light", icon: Sun }, { value: "dark", label: "Dark", icon: Moon }, { value: "system", label: "System", icon: Monitor }] as option}
+        <span class="flex-1 font-semibold">{t.theme}</span>
+        <div class="flex rounded-full bg-foreground p-1" aria-label={t.theme}>
+          {#each themeOptions as option}
             <button
               type="button"
               aria-label={option.label}
@@ -134,7 +129,7 @@
 
   <button
     type="button"
-    aria-label={open ? "Close menu" : "Open menu"}
+    aria-label={open ? t.close : t.open}
     aria-expanded={open}
     aria-controls="site-menu"
     onclick={() => (open = !open)}
