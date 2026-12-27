@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { scale } from "svelte/transition";
   import {
     ExternalLink,
     CodeXml,
@@ -70,7 +71,8 @@
     <section
       id="site-menu"
       aria-label="Site menu"
-      class="menu-panel absolute bottom-[calc(100%+1.5rem)] right-0 z-50 w-[min(21rem,calc(100vw-2rem))] translate-x-[10%] rounded-[1.8rem] border-2 border-primary bg-background/95 p-4 text-txt shadow-xl shadow-black/20 backdrop-blur-md sm:p-5"
+      transition:scale={{ start: 0.8, duration: 120 }}
+      class="menu-panel absolute bottom-[calc(100%+1.5rem)] right-0 z-50 w-[min(21rem,calc(100vw-2rem))] origin-bottom-right translate-x-[10%] rounded-[1.8rem] border-2 border-primary bg-background/95 p-4 text-txt shadow-xl shadow-black/20 backdrop-blur-md sm:p-5"
     >
       <a
         href="mailto:arandadikson@gmail.com"
