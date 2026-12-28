@@ -23,7 +23,7 @@
   };
 
   const activeLinkKey = $derived(
-    links.find(({ link }) => matchesRoute(page.url.pathname, link))?.key ?? null,
+    links.find(({ link }) => matchesRoute(localizedPath(page.url.pathname, "en"), link))?.key ?? null,
   );
 </script>
 

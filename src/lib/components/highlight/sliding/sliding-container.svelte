@@ -22,18 +22,42 @@
   });
 
   $effect(() => {
-    void slidingState.selected;
-    void slidingState.candidate;
     const current = slidingState.current;
 
     if (current && containerEl && maskEl) {
-      const el = containerEl.querySelector(`[data-option-key="${current}"]`);
-      if (!el) return;
-      const optionRect = el.getBoundingClientRect();
-      const containerRect = containerEl.getBoundingClientRect();
-      maskEl.style.width = optionRect.width + "px";
-      maskEl.style.height = optionRect.height + "px";
-      maskEl.style.translate = `${optionRect.left - containerRect.left}px ${optionRect.top - containerRect.top}px`;
+      const container = containerEl;
+      const mask = maskEl;
+      const options = Array.from(
+        container.querySelectorAll<HTMLElement>("[data-option-key]"),
+      );
+      let frame = 0;
+
+      const measure = () => {
+        const selected = options.find((option) => option.dataset.optionKey === current);
+        if (!selected) return;
+
+        const optionRect = selected.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        mask.style.display = "";
+        mask.style.width = `${optionRect.width}px`;
+        mask.style.height = `${optionRect.height}px`;
+        mask.style.translate = `${optionRect.left - containerRect.left}px ${optionRect.top - containerRect.top}px`;
+      };
+
+      const scheduleMeasure = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(measure);
+      };
+
+      const resizeObserver = new ResizeObserver(scheduleMeasure);
+      resizeObserver.observe(container);
+      options.forEach((option) => resizeObserver.observe(option));
+      scheduleMeasure();
+
+      return () => {
+        resizeObserver.disconnect();
+        cancelAnimationFrame(frame);
+      };
     } else if (maskEl) {
       maskEl.style.display = "none";
     }
